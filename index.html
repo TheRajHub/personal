@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For my You ❤️</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&family=Dancing+Script:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      background: linear-gradient(120deg, #ffb6c1, #ffc0cb, #ffd1dc);
+      color: #4a1c2d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 150px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.5), transparent 60%);
+      z-index: -1;
+    }
+
+    h1,
+    h2 {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .intro {
+      text-align: center;
+    }
+
+    .intro h1 {
+      font-size: 3.2rem;
+    }
+
+    .intro p {
+      font-size: 1.3rem;
+      max-width: 750px;
+      margin: auto;
+      line-height: 1.9;
+    }
+
+    .message h2 {
+      font-size: 2.8rem;
+      margin-bottom: 25px;
+    }
+
+    .message p {
+      font-size: 1.2rem;
+      line-height: 2;
+      max-width: 900px;
+    }
+
+    .gallery h2 {
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid img,
+    .grid video {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .grid img:hover,
+    .grid video:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal img,
+    .modal video {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 1rem;
+      opacity: 0.85;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Falling flowers */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 1000;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+  </audio>
+  <p style="opacity:0.7; position: absolute; top: 50%; background-color: white; padding: 30px; z-index: 200;" class="music">Tap anywhere to start the music 🎵</p>
+
+  <!-- Intro -->
+  <section class="intro" style="margin-top:70px;">
+    <h1>For the Girl Who Makes Me Proud ❤️</h1>
+    <p>
+      This little space on the internet is just for you momo.
+      A place that holds my feelings, our memories,
+      and everything I wish I could whisper to you softly.
+    </p>
+  </section>
+
+  <section class="intro">
+    <img src="main.jpg" style="height:560px;border-radius:35px;box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+  </section>
+
+  <!-- Message -->
+  <section class="message">
+    <h2>From Kolkata to Hyderabad</h2>
+    <p>
+      Watching you step into this new chapter fills my heart with pride and love.
+      You worked so hard for this moment.
+      <br><br>
+      Distance may hurt, but my belief in you is stronger.
+      <br><br>
+      No matter what the future holds, you’ll always live in my heart.
+    </p>
+  </section>
+
+  <h1>I love you my Momo (My Angry Bird)</h1>
+
+  <!-- Gallery -->
+  <section class="gallery">
+    <h2>Our Memories</h2>
+    <div class="grid">
+      <img src="1.jpg" onclick="openImage(this.src)">
+      <img src="2.jpg" onclick="openImage(this.src)">
+      <img src="3.jpg" onclick="openImage(this.src)">
+      <img src="4.jpeg" onclick="openImage(this.src)">
+
+      <!-- Videos -->
+      <video src="60.mp4" muted onclick="openVideo(this.src)"></video>
+      <video src="70.mp4" muted onclick="openVideo(this.src)"></video>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" onclick="closeModal()">
+    <img id="modalImg" style="display:none;">
+    <video id="modalVideo" controls style="display:none;"></video>
+  </div>
+
+  <footer>
+    Made with love ❤️
+  </footer>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalVideo = document.getElementById("modalVideo");
+
+    bgMusic.volume = 0.4;
+
+    function openImage(src) {
+      modalVideo.pause();
+      modalVideo.style.display = "none";
+
+      modalImg.src = src;
+      modalImg.style.display = "block";
+
+      modal.style.display = "flex";
+    }
+
+    function openVideo(src) {
+      modalImg.style.display = "none";
+
+      modalVideo.src = src;
+      modalVideo.style.display = "block";
+      modal.style.display = "flex";
+
+      bgMusic.pause();
+      modalVideo.play();
+
+      modalVideo.onended = () => bgMusic.play();
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+      modalVideo.pause();
+      modalVideo.currentTime = 0;
+      bgMusic.play();
+    }
+
+    function createFlower() {
+      const flowers = ['🌸', '🌺', '🌷', '💮'];
+      for (let i = 0; i < 15; i++) {
+        const flower = document.createElement('div');
+        flower.className = 'flower';
+        flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 100 + 'vw';
+        flower.style.animationDuration = 8 + Math.random() * 7 + 's';
+        flower.style.fontSize = 18 + Math.random() * 20 + 'px';
+        document.body.appendChild(flower);
+      }
+    }
+
+    window.onload = () => {
+      createFlower();
+      setInterval(createFlower, 4000);
+    };
+  </script>
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.volume = 0.4;
+
+    document.addEventListener("click", () => {
+      document.querySelector(".music").style.display = "none";
+      bgMusic.play();
+    }, { once: true });
+  </script>
+
+
+</body>
+
+</html>
